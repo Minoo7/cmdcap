@@ -1,0 +1,10 @@
+{
+  "name": "cmdcap",
+  "version": "0.1.0",
+  "description": "Capture and replay output of the last interactive shell command",
+  "type": "module",
+  "scripts": {
+    "test": "bun test"
+  },
+  "license": "MIT"
+}

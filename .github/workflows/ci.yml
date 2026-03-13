@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+          - ubuntu-latest
+          - macos-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+
+      - name: Install fish if missing
+        shell: bash
+        run: |
+          set -euo pipefail
+          if command -v fish >/dev/null 2>&1; then
+            exit 0
+          fi
+
+          if [[ "${RUNNER_OS}" == "Linux" ]]; then
+            sudo apt-get update
+            sudo apt-get install -y fish
+          else
+            brew install fish
+          fi
+
+      - name: Run tests and shell checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          bun test
+          bash -n bin/cmdcap
+          fish -n fish/conf.d/cmdcap.fish fish/functions/lastout.fish fish/functions/lastmeta.fish
