@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cat >/dev/null
+
+printf '\r⠋ Generating'
+sleep 0.15
+printf '\r⠙ Generating..'
+sleep 0.15
+printf '\r⠹ Generating...'
+sleep 0.15
+printf '\r'
+cat <<'EOF'
+Cause: `json.load(f)` uses `f`, but the file handle is named `fh`.
+Fix:
+1. Change `json.load(f)` to `json.load(fh)` in `docs/demo/bugtrace.py`.
+2. Re-run `python docs/demo/bugtrace.py` to verify the traceback is gone.
+EOF

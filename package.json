@@ -1,7 +1,7 @@
 {
-  "name": "cmdcap",
+  "name": "lastout",
   "version": "0.1.0",
-  "description": "Capture and replay output of the last interactive shell command",
+  "description": "Capture and replay the output of the last interactive shell command",
   "type": "module",
   "scripts": {
     "test": "bun test"

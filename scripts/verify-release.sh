@@ -26,5 +26,5 @@ fi
 printf 'Release inputs are present.\n'
 printf 'To package and checksum locally, run:\n'
 printf '  TAG=vX.Y.Z\n'
-printf '  tar -czf "cmdcap-${TAG}.tar.gz" -C "%s" bin fish README.md LICENSE CHANGELOG.md\n' "${ROOT_DIR}"
-printf '  shasum -a 256 "cmdcap-${TAG}.tar.gz" > checksums.txt\n'
+printf '  tar -czf "lastout-${TAG}.tar.gz" -C "%s" bin fish README.md LICENSE CHANGELOG.md\n' "${ROOT_DIR}"
+printf '  shasum -a 256 "lastout-${TAG}.tar.gz" > checksums.txt\n'

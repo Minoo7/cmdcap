@@ -65,7 +65,7 @@ jobs:
         run: |
           set -euo pipefail
           TAG="${{ steps.tag.outputs.tag }}"
-          ARCHIVE="cmdcap-${TAG}.tar.gz"
+          ARCHIVE="lastout-${TAG}.tar.gz"
 
           tar -czf "${ARCHIVE}" bin fish README.md LICENSE CHANGELOG.md
           shasum -a 256 "${ARCHIVE}" > checksums.txt

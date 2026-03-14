@@ -29,6 +29,11 @@ jobs:
       - name: Setup Bun
         uses: oven-sh/setup-bun@v2
 
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
       - name: Install fish if missing
         shell: bash
         run: |
@@ -48,6 +53,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          go test ./...
           bun test
-          bash -n bin/cmdcap
-          fish -n fish/conf.d/cmdcap.fish fish/functions/lastout.fish fish/functions/lastmeta.fish
+          bash -n bin/lastout
+          fish -n fish/conf.d/lastout.fish

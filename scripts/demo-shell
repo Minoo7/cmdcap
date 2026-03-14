@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+TMP_ROOT="$(mktemp -d "${TMPDIR:-/tmp}/lastout-demo-XXXXXX")"
+
+cleanup() {
+  rm -rf "$TMP_ROOT"
+}
+
+trap cleanup EXIT
+
+export HOME="$TMP_ROOT/home"
+export XDG_CONFIG_HOME="$TMP_ROOT/config"
+export PATH="$REPO_ROOT/bin:$PATH"
+export TERM_PROGRAM=ghostty
+export LASTOUT_ACTIVE=1
+export LASTOUT_SHELL_NAME=fish
+export LASTOUT_SESSION_DIR="$TMP_ROOT/session"
+export LASTOUT_RAW_LOG="$LASTOUT_SESSION_DIR/raw.log"
+
+mkdir -p "$HOME" "$XDG_CONFIG_HOME/fish/conf.d" "$LASTOUT_SESSION_DIR"
+touch "$LASTOUT_RAW_LOG"
+
+ln -sf "$REPO_ROOT/fish/conf.d/lastout.fish" "$XDG_CONFIG_HOME/fish/conf.d/lastout.fish"
+
+cat >"$XDG_CONFIG_HOME/fish/config.fish" <<'EOF'
+set -g fish_greeting
+
+function fish_prompt
+    printf '~ > '
+end
+EOF
+
+exec script -q "$LASTOUT_RAW_LOG" "$(command -v fish)" -i

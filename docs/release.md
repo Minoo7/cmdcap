@@ -1,4 +1,4 @@
-# cmdcap release guide
+# lastout release guide
 
 This project is currently local-install only. Use these steps to cut a release with accurate docs and basic safety checks.
 
@@ -20,8 +20,8 @@ Run from repo root:
 
 ```bash
 bun test
-bash -n bin/cmdcap
-fish -n fish/conf.d/cmdcap.fish fish/functions/lastout.fish fish/functions/lastmeta.fish
+bash -n bin/lastout
+fish -n fish/conf.d/lastout.fish
 ```
 
 Quick command existence sanity check:
@@ -55,4 +55,4 @@ Adjust branch name if you do not release from `main`.
 
 - `git show vX.Y.Z --stat` includes expected docs/code.
 - Fresh local install still works from current `README.md` steps.
-- `lastout` and `lastmeta` work in a new Ghostty Fish session.
+- `lastout` works in a new Ghostty Fish session.
